@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Equipment!</title>
+</head>
+<body>
+    <h1>add new item…</h1>
+
+    <!-- 1. Shows any validation errors sent by flash() in app.py -->
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul>
+            {% for message in messages %}
+                <li style="color: rgb(255, 0, 200);">{{ message }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
+    <!-- 2. Form submits via POST back to the same /add route -->
+    <form method="POST">
+        <label>Item Name:</label><br>
+        <input type="text" name="equipment_name"><br><br>
+
+        <label>Category:</label><br>
+        <input type="text" name="category"><br><br>
+
+        <label>Quantity:</label><br>
+        <input type="number" name="quantity"><br><br>
+
+        <label>Storage Location:</label><br>
+        <input type="text" name="storage_location"><br><br>
+
+        <button type="submit">Save item!</button>
+    </form>
+
+    <!-- 3. Link back to the main inventory table -->
+    <p><a href="{{ url_for('index') }}">Cancel / Back to Inventory</a></p>
+</body>
+</html>

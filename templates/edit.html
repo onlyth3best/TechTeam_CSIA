@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Equipment</title>
+</head>
+<body>
+    <h1>Edit Equipment</h1>
+
+    <!-- display errors sent by flash in the app.py thing -->
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul>
+            {% for message in messages %}
+                <li style="color: rgb(255, 0, 250);">{{ message }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
+    <!-- submits the change via post, as mentioned in app.py -->
+    <form method="POST">
+        <label>Equipment Name:</label><br>
+        <input type="text" name="equipment_name" value="{{ equipment['equipment_name'] }}"><br><br>
+
+        <label>Category:</label><br>
+        <input type="text" name="category" value="{{ equipment['category'] }}"><br><br>
+
+        <label>Quantity:</label><br>
+        <input type="text" name="quantity" value="{{ equipment['quantity'] }}"><br><br>
+
+        <label>Storage Location:</label><br>
+        <input type="text" name="storage_location" value="{{ equipment['storage_location'] }}"><br><br>
+
+        <button type="submit">Save Changes</button>
+    </form>
+
+    <!-- 3. link to main table w.out savinggg -->
+    <p><a href="{{ url_for('index') }}">Cancel / Back to Inventory</a></p>
+</body>
+</html>
