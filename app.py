@@ -86,7 +86,30 @@ def edit_equipment(id):
 
 @app.route('/')
 def index():
+    search_query = request.args.get('q', '').strip()
+    selected_category = request.args.get('category', '').strip()
+
+    conn = get_db_connection()
+    categories = conn.execute('SELECT DISTINCT category FROM equipment').fetchall()
+    # building sql query
+    sql = 'SELECT * FROM equipment WHERE 1=1'
+    params = []
+
+    if search_query:
+        sql += ' AND equipment_name LIKE ?'
+        params.append(f'%{search_query}%')
+    if selected_category:
+        sql += ' AND category = ?'
+        params.append(selected_category)
+
+    stuff = conn.execute(sql, params).fetchall()
+    conn.close()
+    return render_template('index.html', equipment=stuff, categories=categories, search_query=search_query, selected_category=selected_category)
+
+"""
+def index():
     conn = get_db_connection()
     stuff = conn.execute('SELECT * FROM equipment').fetchall()
     conn.close()
     return render_template('index.html', equipment=stuff)
+"""

@@ -8,6 +8,28 @@
     <h1>Equipment Inventory</h1>
     <!-- link to add sum stuff-->
     <p><a href="{{ url_for('add_equipment') }}">+ Add New Equipment</a></p>
+    
+    <!-- searching stuff-->
+    <!-- Search & Filter Bar -->
+    <form method="GET" action="{{ url_for('index') }}">
+        <input type="text" name="q" placeholder="Search gear name..." value="{{ search_query }}">
+
+        <select name="category">
+            <option value="">All Categories</option>
+            {% for row in categories %}
+                <option value="{{ row['category'] }}" {% if row['category'] == selected_category %}selected{% endif %}>
+                    {{ row['category'] }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Search</button>
+        <a href="{{ url_for('index') }}">Reset</a>
+    </form>
+    <br>
+
+    <!-- - - - - - - - - - - - - - - - - - -->
+    
     <table border="1">
         <thead>
             <tr>
