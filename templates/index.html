@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tech Team System</title>
+</head>
+<body>
+    <h1>Equipment Inventory</h1>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Name:</th>
+                <th>Quantity</th>
+                <th>Category</th>
+                <th>Location</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- starts a loop over the variable passed from Python -->
+            {% for stuff in equipment %}
+            <tr>
+                <!-- print the value of each database column -->
+                <td>{{ stuff['equipment_name'] }}</td>
+                <td>{{ stuff['quantity'] }}</td>
+                <td>{{ stuff['category'] }}</td>
+                <td>{{ stuff['storage_location'] }}</td>
+            </tr>
+            <!-- tells Jinja where the repeated HTML block ends -->
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
